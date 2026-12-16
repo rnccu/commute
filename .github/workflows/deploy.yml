@@ -1,0 +1,56 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 每週一 03:00（臺北時間）更新高鐵時刻表
+    - cron: "0 19 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 更新高鐵時刻表（排程或手動執行時）
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: |
+          node scripts/fetch-thsr.mjs
+          if ! git diff --quiet data/thsr.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "更新高鐵時刻表"
+            git push
+          fi
+      - name: 組出網站
+        run: |
+          mkdir -p _site/data
+          cp index.html style.css app.js config.js manifest.webmanifest icon.svg icon-180.png icon-512.png _site/
+          cp data/thsr.json _site/data/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

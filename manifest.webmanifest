@@ -1,0 +1,12 @@
+{
+  "name": "通勤｜政大 ⇄ 新竹",
+  "short_name": "通勤",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#E9E4DB",
+  "theme_color": "#E9E4DB",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
