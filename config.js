@@ -24,6 +24,11 @@ export const VIEWS = {
         buses: [{ routeId: 10711, stopId: 17208, to: "往臺北車站" }],
       },
       {
+        name: "政大",
+        hint: "往動物園、市政府方向",
+        buses: [{ routeId: 10142, stopId: 16891, to: "往市政府" }],
+      },
+      {
         name: "政大一",
         hint: "往動物園、市政府方向",
         buses: [{ routeId: 10142, stopId: 124233, to: "往市政府" }],
@@ -37,8 +42,8 @@ export const VIEWS = {
     stops: [
       {
         name: "市政府",
-        hint: "南環幹線往動物園、政大",
-        buses: [{ routeId: 10142, stopId: 16911, to: "往政大、新店" }],
+        hint: "南環是環線，到市政府後就回頭往政大",
+        buses: [{ routeId: 10142, stopId: 16911, to: "到市政府" }],
       },
       {
         name: "臺北車站（重慶南路一段）",

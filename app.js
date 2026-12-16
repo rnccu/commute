@@ -128,7 +128,7 @@ function routeSub(routeId, now) {
 }
 
 function etaHtml(sec) {
-  if (sec === undefined) return `<span class="eta-text">${state.etaError ? "抓不到" : "載入中"}</span>`;
+  if (sec === undefined) return `<span class="eta-text">${state.etaError ? "抓不到" : state.etaTime ? "暫無資料" : "載入中"}</span>`;
   if (sec === -1) return `<span class="eta-text">尚未發車</span>`;
   if (sec === -2) return `<span class="eta-text">交管不停靠</span>`;
   if (sec === -3) return `<span class="eta-text">末班已過</span>`;
@@ -139,7 +139,7 @@ function etaHtml(sec) {
 }
 
 function etaLabel(sec) {
-  if (sec === undefined) return "資料載入中";
+  if (sec === undefined) return state.etaTime ? "暫無資料" : "資料載入中";
   if (sec >= 60) return `${Math.floor(sec / 60)} 分鐘後到站`;
   if (sec >= 0) return "即將進站";
   return { "-1": "尚未發車", "-2": "交管不停靠", "-3": "末班已過", "-4": "今日未營運" }[sec] || "暫無資料";
