@@ -39,7 +39,7 @@ jobs:
       - name: 組出網站
         run: |
           mkdir -p _site/data
-          cp index.html tiles.html glass.html board.html swiss.html style.css app.js config.js manifest.webmanifest icon.svg icon-180.png icon-512.png _site/
+          cp index.html neu.html tiles.html glass.html board.html swiss.html style.css app.js config.js manifest.webmanifest icon.svg icon-180.png icon-512.png _site/
           cp -r themes _site/
           cp data/thsr.json _site/data/
       - uses: actions/configure-pages@v5
