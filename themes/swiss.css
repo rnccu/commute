@@ -183,3 +183,4 @@ a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3p
 .seg-sub { display: none; }
 .section-h .meta { display: none; }
 .section-h:has(.origin) .origin button { min-width: 56px; padding: 0 var(--space-3); }
+.date { display: none; }
