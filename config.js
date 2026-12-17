@@ -9,7 +9,7 @@ export const ROUTES = {
 
 export const VIEWS = {
   out: {
-    label: "去程",
+    label: "離開",
     sub: "政大 → 新竹",
     thsr: "s", // 南下
     stops: [
@@ -34,7 +34,7 @@ export const VIEWS = {
     ],
   },
   back: {
-    label: "回程",
+    label: "抵達",
     sub: "新竹 → 政大",
     thsr: "n", // 北上
     stops: [

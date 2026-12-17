@@ -58,18 +58,18 @@ body {
 }
 button { font: inherit; color: inherit; }
 a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.page { max-width: 640px; margin: 0 auto; padding: max(var(--space-6), env(safe-area-inset-top)) var(--margin) max(var(--space-7), env(safe-area-inset-bottom)); }
+.page { max-width: 640px; margin: 0 auto; padding: max(var(--space-4), env(safe-area-inset-top)) var(--margin) max(var(--space-7), env(safe-area-inset-bottom)); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /* 4 欄網格的共用寫法 */
 .top, .seg, .section-h, .card, .bus, .train { display: grid; grid-template-columns: repeat(var(--columns), 1fr); column-gap: var(--gutter); }
 
 /* 頁首：字標 + 紅色方塊（品牌記號） */
-.top { align-items: end; padding-bottom: var(--space-4); border-bottom: 2px solid var(--ink); }
+.top { align-items: center; padding-bottom: var(--space-3); border-bottom: 2px solid var(--ink); }
 .top > div { grid-column: 1 / -2; }
-.title { margin: 0; font-size: 48px; line-height: 56px; font-weight: 700; letter-spacing: -0.015em; display: flex; align-items: center; gap: var(--space-3); }
-.title::before { content: ""; flex: none; width: 24px; height: 24px; background: var(--accent); }
-.date { margin: var(--space-2) 0 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink-2); }
+.title { margin: 0; font-size: 36px; line-height: 48px; font-weight: 700; letter-spacing: -0.015em; display: flex; align-items: center; gap: var(--space-3); }
+.title::before { content: ""; flex: none; width: 20px; height: 20px; background: var(--accent); }
+.date { margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink-2); }
 .nm-round {
   grid-column: -2 / -1; justify-self: end;
   width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: var(--radius-2);
@@ -85,7 +85,7 @@ a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3p
 .seg { grid-template-columns: 1fr 1fr; }
 .seg button {
   border: 0; border-top: 2px solid transparent; background: transparent;
-  padding: var(--space-3) 0 0; min-height: 64px; text-align: left; cursor: pointer;
+  padding: var(--space-2) 0; min-height: 44px; text-align: left; cursor: pointer;
   display: flex; flex-direction: column; align-items: flex-start;
   transition: border-color var(--duration-fast) var(--ease-standard);
 }
@@ -96,26 +96,26 @@ a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3p
 .seg-sub { font-size: 12px; line-height: 20px; font-weight: 400; color: var(--ink-3); }
 .seg button[aria-selected="true"] .seg-sub { color: var(--ink-2); }
 
-.status { margin: var(--space-4) 0 0; min-height: 20px; font-size: 12px; line-height: 20px; color: var(--ink-3); }
-.status.err { color: var(--danger); }
+.status { display: none; margin: var(--space-2) 0 0; font-size: 12px; line-height: 20px; color: var(--ink-3); }
+.status.err { display: block; color: var(--danger); }
 
 /* 區段：紅色編號（overline）+ h2，上緣 1px ink 標示區塊開頭 */
 #view { counter-reset: sec; }
-.section-h { align-items: end; margin-top: var(--space-8); padding-top: var(--space-3); border-top: 1px solid var(--ink); }
-.section-h h2 { grid-column: 1 / -2; margin: 0; font-size: 28px; line-height: 40px; font-weight: 600; }
-.section-h h2::before { counter-increment: sec; content: "0" counter(sec); display: block; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; color: var(--accent); margin-bottom: var(--space-1); }
+.section-h { align-items: baseline; margin-top: var(--space-5); padding-top: var(--space-2); border-top: 1px solid var(--ink); }
+.section-h h2 { grid-column: 1 / -2; margin: 0; font-size: 22px; line-height: 32px; font-weight: 600; }
+.section-h h2::before { counter-increment: sec; content: "0" counter(sec); display: inline-block; vertical-align: 0.5em; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; color: var(--accent); margin-right: var(--space-2); }
 .section-h .meta, .section-h .origin { grid-column: -2 / -1; justify-self: end; }
 .section-h .meta { font-size: 12px; line-height: 20px; color: var(--ink-3); white-space: nowrap; }
-.section-h:has(.origin) h2 { grid-column: 1 / -1; }
-.section-h:has(.origin) .origin { grid-column: 1 / -1; justify-self: start; margin-top: var(--space-3); }
+.section-h:has(.origin) { align-items: center; }
+.section-h:has(.origin) h2 { grid-column: 1 / -2; }
 
 /* 公車：站名一列，每條路線一列；分鐘數在最後一欄 */
-.card { padding: var(--space-5) 0; border-bottom: 1px solid var(--line); row-gap: var(--space-3); }
+.card { padding: var(--space-3) 0; border-bottom: 1px solid var(--line); row-gap: var(--space-2); }
 .card-h { grid-column: 1 / -1; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: var(--space-2); }
 .card-h h3 { margin: 0; font-size: 18px; line-height: 28px; font-weight: 600; }
 .card-h .hint { font-size: 12px; line-height: 20px; color: var(--ink-3); }
 .bus { grid-column: 1 / -1; align-items: center; }
-.bus + .bus { padding-top: var(--space-3); border-top: 1px solid var(--line); }
+.bus + .bus { padding-top: var(--space-2); border-top: 1px solid var(--line); }
 .chip {
   grid-column: 1 / 2; justify-self: start; align-self: start; margin-top: 4px;
   padding: 0 var(--space-2); border: 1px solid var(--line-strong); border-radius: 2px;
@@ -125,7 +125,7 @@ a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3p
 .bus-to { font-size: 16px; line-height: 28px; font-weight: 600; }
 .bus-sub { font-size: 12px; line-height: 20px; color: var(--ink-3); }
 .eta { grid-column: -2 / -1; text-align: left; white-space: nowrap; }
-.eta-num { font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.02em; }
+.eta-num { font-size: 36px; line-height: 40px; font-weight: 600; letter-spacing: -0.02em; }
 .eta-unit { font-size: 14px; font-weight: 500; margin-left: var(--space-1); color: var(--ink-2); }
 .eta-text { display: block; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink-2); white-space: normal; }
 /* 即將進站：號誌黃底黑字（黃色只當底） */
@@ -146,20 +146,20 @@ a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3p
 
 .card:has(.trains) { display: block; padding: 0; border-bottom: 0; }
 .trains { list-style: none; margin: 0; padding: 0; }
-.train { align-items: baseline; padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
-.train-time { grid-column: 1 / 2; font-size: 22px; line-height: 32px; font-weight: 600; }
-.train-mid { grid-column: 2 / -2; }
-.train-arr { font-size: 14px; line-height: 24px; }
-.train-no { font-size: 12px; line-height: 20px; color: var(--ink-3); }
+.train { align-items: center; padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+.train-time { grid-column: 1 / 2; font-size: 22px; line-height: 28px; font-weight: 600; }
+.train-mid { grid-column: 2 / -2; line-height: 20px; }
+.train-arr { font-size: 14px; line-height: 20px; }
+.train-no { font-size: 12px; line-height: 16px; color: var(--ink-3); }
 .train-left { grid-column: -2 / -1; font-size: 14px; line-height: 24px; font-weight: 500; color: var(--ink-2); }
 /* 下一班：大數字，上緣 2px ink 表示「目前」 */
-.train.first { padding-top: var(--space-5); border-top: 2px solid var(--ink); row-gap: var(--space-1); }
-.train.first .train-time { grid-column: 1 / -1; font-size: 40px; line-height: 48px; letter-spacing: -0.02em; }
+.train.first { padding-top: var(--space-3); border-top: 2px solid var(--ink); row-gap: var(--space-1); }
+.train.first .train-time { grid-column: 1 / -1; font-size: 40px; line-height: 44px; letter-spacing: -0.02em; }
 .train.first .train-mid { grid-column: 1 / -2; }
 .train.first .train-left { color: var(--ink); font-weight: 600; }
 
 .more {
-  display: block; width: 100%; margin-top: var(--space-5); min-height: 44px; padding: 0 var(--space-4);
+  display: block; width: 100%; margin-top: var(--space-4); min-height: 44px; padding: 0 var(--space-4);
   border: 1px solid var(--line-strong); border-radius: var(--radius-2); background: transparent;
   font-size: 14px; line-height: 20px; font-weight: 500; text-align: left; cursor: pointer;
   transition: background var(--duration-fast) var(--ease-standard);
@@ -167,7 +167,7 @@ a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3p
 .more:hover { background: var(--surface-2); }
 .empty { padding: var(--space-4) 0; margin: 0; font-size: 14px; line-height: 24px; color: var(--ink-2); }
 
-.foot { margin-top: var(--space-8); padding-top: var(--space-3); border-top: 1px solid var(--line); font-size: 12px; line-height: 20px; color: var(--ink-3); }
+.foot { margin-top: var(--space-6); padding-top: var(--space-3); border-top: 1px solid var(--line); font-size: 12px; line-height: 20px; color: var(--ink-3); }
 .foot p { margin: 0 0 var(--space-1); }
 .foot a { color: var(--ink-2); }
 .nw { white-space: nowrap; }
@@ -177,4 +177,9 @@ a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3p
   .nm-round.spin svg { animation: none; }
 }
 .card > .empty { grid-column: 1 / -1; }
-.section-h + .card:has(.trains) { margin-top: var(--space-5); }
+.section-h + .card:has(.trains) { margin-top: var(--space-3); }
+
+/* 精簡：不顯示路線方向小字 */
+.seg-sub { display: none; }
+.section-h .meta { display: none; }
+.section-h:has(.origin) .origin button { min-width: 56px; padding: 0 var(--space-3); }
