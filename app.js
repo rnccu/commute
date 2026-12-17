@@ -1,4 +1,4 @@
-import { ROUTES, VIEWS, OUT_BEFORE_HOUR, POLL_MS } from "./config.js";
+import { ROUTES, VIEWS, POLL_MS } from "./config.js";
 
 const BLOB = "https://tcgbusfs.blob.core.windows.net/blobbus/";
 const STATION = { NanGang: "南港", TaiPei: "台北", XinZhu: "新竹" };
@@ -243,8 +243,9 @@ function render() {
 }
 
 // ---- 互動 ----
+// 首頁一律先顯示去程；回程要手動切換
 function defaultView() {
-  return taipeiNow().h < OUT_BEFORE_HOUR ? "out" : "back";
+  return "out";
 }
 
 document.addEventListener("click", (e) => {
@@ -253,7 +254,6 @@ document.addEventListener("click", (e) => {
     state.view = tab.dataset.view;
     state.manual = true;
     state.expanded = false;
-    sessionStorage.setItem("view", state.view);
     render();
     return;
   }
@@ -300,8 +300,7 @@ document.addEventListener("visibilitychange", () => {
 setInterval(render, 30000);
 
 // ---- 啟動 ----
-state.view = sessionStorage.getItem("view") || defaultView();
-state.manual = !!sessionStorage.getItem("view");
+state.view = defaultView();
 if (!("DecompressionStream" in window)) {
   state.etaError = true;
   render();

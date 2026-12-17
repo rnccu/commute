@@ -54,8 +54,5 @@ export const VIEWS = {
   },
 };
 
-// 幾點以前預設顯示去程（臺北時間，24 小時制）。之後預設回程。
-export const OUT_BEFORE_HOUR = 14;
-
 // 公車預估到站多久更新一次（毫秒）。來源約 20 秒換一版。
 export const POLL_MS = 20000;
