@@ -20,18 +20,16 @@ export const VIEWS = {
       },
       {
         name: "新光路口",
-        hint: "往木柵、公館方向",
-        buses: [{ routeId: 10711, stopId: 17208, to: "往臺北車站" }],
+        hint: "往木柵方向",
+        buses: [
+          { routeId: 10711, stopId: 17208, to: "往臺北車站" },
+          { routeId: 10142, stopId: 16937, to: "往新店" },
+        ],
       },
       {
         name: "政大",
         hint: "往動物園、市政府方向",
         buses: [{ routeId: 10142, stopId: 16891, to: "往市政府" }],
-      },
-      {
-        name: "政大一",
-        hint: "往動物園、市政府方向",
-        buses: [{ routeId: 10142, stopId: 124233, to: "往市政府" }],
       },
     ],
   },
