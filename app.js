@@ -152,7 +152,7 @@ function busSection(view, now) {
         .map((b) => {
           const sec = state.eta.get(b.stopId);
           const r = ROUTES[b.routeId];
-          return `<div class="bus" aria-label="${esc(`${r.name}${b.to}，${etaLabel(sec)}`)}">
+          return `<div class="bus" data-route="${b.routeId}" aria-label="${esc(`${r.name}${b.to}，${etaLabel(sec)}`)}">
             <span class="chip">${esc(r.short)}</span>
             <div class="bus-main">
               <div class="bus-to">${esc(b.to)}</div>

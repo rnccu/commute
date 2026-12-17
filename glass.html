@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9E4DB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A2234" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="政通人和">
+<title>政通人和｜玻璃擬物（試做）</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<link rel="stylesheet" href="themes/glass.css">
+<script type="module" src="app.js"></script>
+</head>
+<body class="theme-glass">
+<main class="page">
+  <header class="top">
+    <div>
+      <h1 class="title">政通人和</h1>
+      <p class="date" id="today"></p>
+    </div>
+    <button class="nm-round" id="refresh" type="button" aria-label="重新整理公車資料">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <div class="seg" role="tablist" aria-label="方向">
+    <button role="tab" id="tab-out" data-view="out" type="button"><span class="seg-label">去程</span><span class="seg-sub">政大 → 新竹</span></button>
+    <button role="tab" id="tab-back" data-view="back" type="button"><span class="seg-label">回程</span><span class="seg-sub">新竹 → 政大</span></button>
+  </div>
+
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <div id="view"></div>
+
+  <footer class="foot">
+    <p>公車：臺北市公車動態開放資料（Data.Taipei），約 20 秒更新。</p>
+    <p id="thsr-src">高鐵：台灣高鐵官網時刻表。連假、加開班次以<a href="https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c" target="_blank" rel="noopener">高鐵官網</a>為準。</p>
+  </footer>
+</main>
+</body>
+</html>
