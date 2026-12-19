@@ -3,8 +3,8 @@
   "short_name": "政通人和",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#EFF1EE",
-  "theme_color": "#EFF1EE",
+  "background_color": "#EEF0EE",
+  "theme_color": "#EEF0EE",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }

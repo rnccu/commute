@@ -5,20 +5,20 @@
 @import url("https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Bold.css");
 
 :root {
-  /* 色彩：取自 Sami 提供的海報配色（米白紙、深墨綠、珊瑚紅），規則沿用格律 */
-  --surface-0: #EFF1EE;   /* 海報米白紙 */
+  /* 色彩：三個主色依 Sami 的色表（米白 238,240,238／墨綠 28,48,47／珊瑚紅 212,104,82），規則沿用格律 */
+  --surface-0: #EEF0EE;   /* 色表米白 */
   --surface-1: #E4E8E4;
   --surface-2: #D8DDD8;
-  --ink: #172523;         /* 海報墨綠黑字，14:1 */
+  --ink: #1C302F;         /* 色表墨綠，12.1:1 */
   --ink-2: #3E4E4B;       /* 7.7:1 */
   --ink-3: #56635F;       /* 5.5:1 */
   --line: #CDD4CF;
   --line-strong: #7E8A87; /* 3.2:1，控制項邊框 */
-  --accent: #D56752;      /* 海報珊瑚紅：品牌方塊、即將進站底色 */
-  --accent-text: #B5462F; /* 珊瑚紅當小字時加深，4.8:1 */
+  --accent: #D46852;      /* 色表珊瑚紅：品牌方塊、即將進站底色 */
+  --accent-text: #B5462F; /* 珊瑚紅當小字時加深，4.7:1 */
   --on-accent: #0F1B1A;
   --warning: var(--accent);
-  --on-warning: var(--on-accent); /* 4.9:1 */
+  --on-warning: var(--on-accent); /* 4.95:1 */
   --danger: #A33A22;
   --focus: var(--accent-text);
 
@@ -40,13 +40,13 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surface-0: #1C302F;   /* 海報深墨綠方塊 */
+    --surface-0: #1C302F;   /* 色表墨綠 */
     --surface-1: #233A38; --surface-2: #2B4441;
-    --ink: #EFF1EE;         /* 12:1 */
+    --ink: #EEF0EE;         /* 色表米白，12.1:1 */
     --ink-2: #B9C4C0;       /* 7.8:1 */
     --ink-3: #97A6A1;       /* 5.5:1 */
     --line: #334B48; --line-strong: #6E827E;
-    --accent: #D56752;
+    --accent: #D46852;
     --accent-text: #E8836C; /* 5.2:1 */
     --on-accent: #0F1B1A;
     --warning: #E8836C; --on-warning: #0F1B1A; /* 6.6:1 */
