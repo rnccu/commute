@@ -5,21 +5,22 @@
 @import url("https://cdn.jsdelivr.net/npm/@ibm/plex-sans-tc@1.1.1/fonts/split/woff2/hinted/IBMPlexSansTC-Bold.css");
 
 :root {
-  /* 色彩（格律 tokens.json） */
-  --surface-0: #ffffff;
-  --surface-1: #f3f3f0;
-  --surface-2: #e7e7e3;
-  --ink: #111111;
-  --ink-2: #4a4a47;
-  --ink-3: #66665f;
-  --line: #dcdcd7;
-  --line-strong: #87877f;
-  --accent: #d6261c;
-  --on-accent: #ffffff;
-  --warning: #ffcc00;
-  --on-warning: #111111;
-  --danger: #a8140b;
-  --focus: var(--accent);
+  /* 色彩：取自 Sami 提供的海報配色（米白紙、深墨綠、珊瑚紅），規則沿用格律 */
+  --surface-0: #EFF1EE;   /* 海報米白紙 */
+  --surface-1: #E4E8E4;
+  --surface-2: #D8DDD8;
+  --ink: #172523;         /* 海報墨綠黑字，14:1 */
+  --ink-2: #3E4E4B;       /* 7.7:1 */
+  --ink-3: #56635F;       /* 5.5:1 */
+  --line: #CDD4CF;
+  --line-strong: #7E8A87; /* 3.2:1，控制項邊框 */
+  --accent: #D56752;      /* 海報珊瑚紅：品牌方塊、即將進站底色 */
+  --accent-text: #B5462F; /* 珊瑚紅當小字時加深，4.8:1 */
+  --on-accent: #0F1B1A;
+  --warning: var(--accent);
+  --on-warning: var(--on-accent); /* 4.9:1 */
+  --danger: #A33A22;
+  --focus: var(--accent-text);
 
   /* 間距（只用九階） */
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
@@ -39,12 +40,17 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --surface-0: #0f0f0e; --surface-1: #1b1b19; --surface-2: #272725;
-    --ink: #f2f2ee; --ink-2: #bcbcb6; --ink-3: #92928b;
-    --line: #2e2e2b; --line-strong: #6f6f69;
-    --accent: #ff4f42; --on-accent: #0f0f0e;
-    --warning: #ffd23f; --on-warning: #0f0f0e;
-    --danger: #ff8a80;
+    --surface-0: #1C302F;   /* 海報深墨綠方塊 */
+    --surface-1: #233A38; --surface-2: #2B4441;
+    --ink: #EFF1EE;         /* 12:1 */
+    --ink-2: #B9C4C0;       /* 7.8:1 */
+    --ink-3: #97A6A1;       /* 5.5:1 */
+    --line: #334B48; --line-strong: #6E827E;
+    --accent: #D56752;
+    --accent-text: #E8836C; /* 5.2:1 */
+    --on-accent: #0F1B1A;
+    --warning: #E8836C; --on-warning: #0F1B1A; /* 6.6:1 */
+    --danger: #FF9A86;
     color-scheme: dark;
   }
 }
@@ -103,7 +109,7 @@ a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3p
 #view { counter-reset: sec; }
 .section-h { align-items: baseline; margin-top: var(--space-5); padding-top: var(--space-2); border-top: 1px solid var(--ink); }
 .section-h h2 { grid-column: 1 / -2; margin: 0; font-size: 22px; line-height: 32px; font-weight: 600; }
-.section-h h2::before { counter-increment: sec; content: "0" counter(sec); display: inline-block; vertical-align: 0.5em; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; color: var(--accent); margin-right: var(--space-2); }
+.section-h h2::before { counter-increment: sec; content: "0" counter(sec); display: inline-block; vertical-align: 0.5em; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; color: var(--accent-text); margin-right: var(--space-2); }
 .section-h .meta, .section-h .origin { grid-column: -2 / -1; justify-self: end; }
 .section-h .meta { font-size: 12px; line-height: 20px; color: var(--ink-3); white-space: nowrap; }
 .section-h:has(.origin) { align-items: center; }
